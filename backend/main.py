@@ -714,8 +714,8 @@ async def fetch_real_metrics() -> dict:
                 result["components"]["prometheus"] = r.json()
             else:
                 result["errors"].append(f"prometheus returned {r.status_code}")
-        except Exception as e:
-            result["errors"].append(f"prometheus unreachable: {e}")
+        except Exception:
+            result["errors"].append("prometheus unreachable")
 
     # On-chain RPC (EVM + Solana) — same env as AI-Factory. Only when a chain
     # context should exist: in LIVE with crypto OFF we never touch a chain
@@ -725,10 +725,10 @@ async def fetch_real_metrics() -> dict:
             chain_snapshot = await fetch_onchain_snapshot()
             result["components"]["blockchain"] = chain_snapshot
             result["errors"].extend(chain_snapshot.get("errors") or [])
-        except Exception as e:
-            chain_snapshot = {"errors": [f"blockchain poll failed: {e}"]}
+        except Exception:
+            chain_snapshot = {"errors": ["blockchain poll failed"]}
             result["components"]["blockchain"] = chain_snapshot
-            result["errors"].append(str(e))
+            result["errors"].append("blockchain poll failed")
     else:
         chain_snapshot = {"errors": [], "skipped": "crypto-disabled"}
 
@@ -1398,8 +1398,8 @@ async def _on_startup() -> None:
                     _universe_bootstrap.get("evm_escrow"),
                     _universe_bootstrap.get("evm_usdt"),
                 )
-        except Exception as exc:
-            _universe_bootstrap = {"ok": False, "error": str(exc)}
+        except Exception:
+            _universe_bootstrap = {"ok": False, "error": "bootstrap_failed"}
             logger.exception("UNI bootstrap crashed")
     if _broadcaster_enabled():
         asyncio.create_task(_monitor_broadcaster())
