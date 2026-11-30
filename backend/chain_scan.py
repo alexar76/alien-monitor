@@ -268,7 +268,7 @@ async def scan_tx(rpc_url: str, tx_hash: str, *, realm: str = "",
             })
             return row
     except Exception as exc:  # noqa: BLE001
-        return {**empty, "note": f"{type(exc).__name__}: {str(exc)[:120]}"}
+        return {**empty, "note": type(exc).__name__}
 
 
 async def scan_address(rpc_url: str, address: str, *, realm: str = "", limit: int = 25,
@@ -326,7 +326,7 @@ async def scan_address(rpc_url: str, address: str, *, realm: str = "", limit: in
                 "note": "",
             }
     except Exception as exc:  # noqa: BLE001
-        return {**empty, "note": f"{type(exc).__name__}: {str(exc)[:120]}"}
+        return {**empty, "note": type(exc).__name__}
 
 
 def chain_source_info() -> dict[str, Any]:
@@ -394,4 +394,4 @@ async def scan_chain(rpc_url: str, *, realm: str = "", limit: int = 25,
                     "scanned_blocks": scanned, "note": "", "network": source,
                     "chain_mismatch": _declared_mismatch(chain_id, source)}
     except Exception as exc:  # noqa: BLE001 - a scanner may never take the dashboard down
-        return {**empty, "note": f"{type(exc).__name__}: {str(exc)[:120]}"}
+        return {**empty, "note": type(exc).__name__}

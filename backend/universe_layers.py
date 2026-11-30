@@ -200,9 +200,9 @@ def fetch_layers_sync(
     try:
         out["chain"] = asyncio.run(fetch_onchain_snapshot(timeout=timeout))
         out["errors"].extend(out["chain"].get("errors") or [])
-    except Exception as exc:
-        out["errors"].append(f"chain poll: {exc}")
-        out["chain"] = {"errors": [str(exc)], "evm": None, "solana": None}
+    except Exception:
+        out["errors"].append("chain poll failed")
+        out["chain"] = {"errors": ["chain poll failed"], "evm": None, "solana": None}
     finally:
         for name, value in previous.items():
             if value is None:

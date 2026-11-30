@@ -216,7 +216,7 @@ async def _check_one(client: Any, url: str, chain_id: int, address: str,
         # endpoint cannot turn into a per-tick retry storm, and reported as unknown rather
         # than as absent — "we could not look" and "it is not there" are different claims.
         result = {"address": address, "verified": False, "reason": "rpc unavailable",
-                  "error": str(exc)[:120], "chain_id": chain_id, "role": role}
+                  "error": type(exc).__name__, "chain_id": chain_id, "role": role}
         _cache[key] = (now + _NEGATIVE_TTL_S, result)
         return result
     _cache[key] = (now + (_TTL_S if result["verified"] else _NEGATIVE_TTL_S), result)

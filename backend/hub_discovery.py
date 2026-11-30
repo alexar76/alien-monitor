@@ -1289,9 +1289,9 @@ async def discover_async(hub_url: str, *, allow_private: bool = False) -> dict[s
                     if pending_node:
                         pending_nodes.append(pending_node)
             result["pending_count"] = len(pending_nodes)
-    except Exception as exc:
-        logger.warning("federation discovery failed: %s", exc)
-        result["errors"].append(str(exc))
+    except Exception:
+        logger.exception("federation discovery failed")
+        result["errors"].append("federation discovery failed")
         return result
 
     # Dedupe by id; link each discovered node to the federation hub-node.

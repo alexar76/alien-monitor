@@ -390,7 +390,7 @@ async def fetch_evm_metrics(
             bal_hex = await _json_rpc(client, rpc_url, "eth_getBalance", [addr, "latest"])
             info["balance_eth"] = round(_hex_to_int(bal_hex) / 1e18, 6)
         except Exception as exc:
-            info["error"] = str(exc)
+            info["error"] = type(exc).__name__
         out["contracts"][label] = info
 
     # Escrow TVL — the settlement token actually held by the escrow, read on-chain.
@@ -470,7 +470,7 @@ async def fetch_solana_metrics(
             prog["deployed"] = bool(value and value.get("executable"))
             prog["lamports"] = (value or {}).get("lamports", 0)
         except Exception as exc:
-            prog["error"] = str(exc)
+            prog["error"] = type(exc).__name__
         out["program"] = prog
 
     return out
@@ -656,7 +656,7 @@ async def _read_lottery_snapshot(
         out.update(lot)
         out["read_ok"] = True
     except Exception as exc:
-        out["error"] = str(exc)
+        out["error"] = type(exc).__name__
         errors.append(f"lottery read ({address}): {exc}")
     return out
 
