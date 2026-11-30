@@ -1964,8 +1964,8 @@ async def reputation_peers():
         if r.status_code != 200:
             return {"peers": [], "count": 0, "mode": sm, "error": f"hub returned {r.status_code}"}
         data = r.json()
-    except Exception as e:  # pragma: no cover - defensive, viz must not hard-fail
-        return {"peers": [], "count": 0, "mode": sm, "error": f"hub unreachable: {e}"}
+    except Exception:  # pragma: no cover - defensive, viz must not hard-fail
+        return {"peers": [], "count": 0, "mode": sm, "error": "hub unreachable"}
 
     peers = data.get("peers", []) if isinstance(data, dict) else []
     slim = [
@@ -2032,8 +2032,8 @@ async def reputation_lumen():
         if r.status_code != 200:
             return {"ok": False, "error": f"lumen returned {r.status_code}", "scores": [], "ids": ids}
         data = r.json() if r.content else {}
-    except Exception as e:  # pragma: no cover - defensive, viz must not hard-fail
-        return {"ok": False, "error": f"lumen unreachable: {e}", "scores": [], "ids": ids}
+    except Exception:  # pragma: no cover - defensive, viz must not hard-fail
+        return {"ok": False, "error": "lumen unreachable", "scores": [], "ids": ids}
 
     out = {}
     if isinstance(data, dict):
@@ -2179,14 +2179,14 @@ async def ai_ask(request: Request, body: dict):
         meta["response_locale"] = response_locale
         meta["firewall"] = "passed"
         return {"answer": answer, "actions": actions, "meta": meta}
-    except Exception as e:
+    except Exception:
         fb = append_nav_hint(
             _fallback_answer(question, response_locale, state, MODE), actions, response_locale, state
         )
         return {
-            "answer": fb + f"\n\n(LLM error: {e})",
+            "answer": fb + "\n\n(LLM temporarily unavailable)",
             "actions": actions,
-            "meta": {"provider": "fallback", "error": str(e), "response_locale": response_locale},
+            "meta": {"provider": "fallback", "error": "llm_unavailable", "response_locale": response_locale},
         }
 
 
