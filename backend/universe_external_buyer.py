@@ -970,8 +970,9 @@ class ExternalAIBuyer:
                         self._pay_to = ""
                     return None
         except Exception as exc:
-            self._last_open_error = f"{type(exc).__name__}: {exc}"[:180]
-            print(f"[Buyer] Channel open error: {exc}")
+            # Type name only — _last_open_error reaches universe state / clients.
+            self._last_open_error = type(exc).__name__
+            print(f"[Buyer] Channel open error: {type(exc).__name__}")
             return None
         return None
 

@@ -102,7 +102,7 @@ def _get(client: httpx.Client, url: str) -> tuple[Any | None, str | None]:
             return r.json(), None
         return None, f"{url} -> HTTP {r.status_code}"
     except Exception as exc:
-        return None, f"{url} unreachable: {exc}"
+        return None, f"{url} unreachable: {type(exc).__name__}"
 
 
 def fetch_layers_sync(
@@ -165,7 +165,7 @@ def fetch_layers_sync(
             else:
                 out["errors"].append(f"prometheus -> HTTP {r.status_code}")
         except Exception as exc:
-            out["errors"].append(f"prometheus unreachable: {exc}")
+            out["errors"].append(f"prometheus unreachable: {type(exc).__name__}")
 
         plugins_data, err = _get(client, f"{urls['hub']}/ai-market/v2/plugins")
         if err:

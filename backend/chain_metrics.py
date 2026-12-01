@@ -373,7 +373,7 @@ async def fetch_evm_metrics(
             }
         )
     except Exception as exc:
-        out["errors"].append(f"evm rpc ({chain}): {exc}")
+        out["errors"].append(f"evm rpc ({chain}): {type(exc).__name__}")
         return out
 
     for label, addr in (
@@ -422,7 +422,7 @@ async def fetch_evm_metrics(
             out["escrow_tvl_token"] = "USDC"
             out["escrow_tvl_token_address"] = token_addr
         except Exception as exc:
-            out["errors"].append(f"escrow TVL read failed: {exc}")
+            out["errors"].append(f"escrow TVL read failed: {type(exc).__name__}")
 
     return out
 
@@ -454,7 +454,7 @@ async def fetch_solana_metrics(
             }
         )
     except Exception as exc:
-        out["errors"].append(f"solana rpc: {exc}")
+        out["errors"].append(f"solana rpc: {type(exc).__name__}")
         return out
 
     if program_id:
@@ -657,7 +657,7 @@ async def _read_lottery_snapshot(
         out["read_ok"] = True
     except Exception as exc:
         out["error"] = type(exc).__name__
-        errors.append(f"lottery read ({address}): {exc}")
+        errors.append(f"lottery read ({address}): {type(exc).__name__}")
     return out
 
 

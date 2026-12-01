@@ -584,7 +584,7 @@ async def _hub_identity(client: httpx.AsyncClient, errors: list[str]) -> dict | 
         if isinstance(doc, dict):
             cache["doc"], cache["at"] = doc, time.monotonic()
     except Exception as e:
-        errors.append(f"hub identity unavailable: {e}")
+        errors.append(f"hub identity unavailable: {type(e).__name__}")
     return cache["doc"]
 
 
@@ -675,7 +675,7 @@ async def fetch_real_metrics() -> dict:
             else:
                 result["errors"].append(f"hub returned {r.status_code}")
         except Exception as e:
-            result["errors"].append(f"hub unreachable: {e}")
+            result["errors"].append(f"hub unreachable: {type(e).__name__}")
 
         # The centre of a self-hosted Monitor is the hub it is actually pointed at.  Keeping
         # the build-time label "AIMarket Hub" made Independent AI Hub look like a second,
@@ -692,7 +692,7 @@ async def fetch_real_metrics() -> dict:
             else:
                 result["errors"].append(f"mesh returned {r.status_code}")
         except Exception as e:
-            result["errors"].append(f"mesh unreachable: {e}")
+            result["errors"].append(f"mesh unreachable: {type(e).__name__}")
 
         # App health
         try:
@@ -702,7 +702,7 @@ async def fetch_real_metrics() -> dict:
             else:
                 result["errors"].append(f"factory returned {r.status_code}")
         except Exception as e:
-            result["errors"].append(f"factory unreachable: {e}")
+            result["errors"].append(f"factory unreachable: {type(e).__name__}")
 
         # Prometheus query — pipeline tasks
         try:

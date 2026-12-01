@@ -182,9 +182,10 @@ def build_live_federation_context(*, timeout_s: float = 4.0) -> str:
         with _url.urlopen(base + "/ai-market/v2/manifest", timeout=timeout_s) as r:
             mf = _json.loads(r.read().decode("utf-8", "replace"))
     except Exception as exc:
+        # Exception type only — this text is injected into LLM prompts returned to clients.
         text = ("The hub at %s did not answer (%s). This block is normally the authority on "
                 "what exists right now; treat the static registry above as possibly stale and "
-                "say so if asked." % (base, str(exc)[:120]))
+                "say so if asked." % (base, type(exc).__name__))
         _live_cache.update({"at": now, "text": text})
         return text
 
