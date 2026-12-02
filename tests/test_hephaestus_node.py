@@ -43,14 +43,13 @@ def _dist(a, b):
 
 def _trace(**over):
     row = {
-        "trace_id": "tr_abc123abc123",
+        "run_id": "run_public_example",
         "completed_at": 1_800_000_000.0,
         "duration_ms": 412,
         "total_usd": 0.006,
         "hops": 2,
         "failed": False,
         "signed": True,
-        "trace_path": "/ai-market/pipelines/tr_abc123abc123",
         "steps": [
             {"id": "s", "product_id": "prod-mcp", "capability_id": "web.search@v1",
              "status_code": 200, "success": True, "price_usd": 0.002},
@@ -221,7 +220,7 @@ class TestApplyToNodes:
         node = nodes[0]
         assert node["status"] == "active"
         assert node["metrics"] == {"runs": 1, "spend_usd": 0.006, "capabilities": 76}
-        assert node["hephaestus_live"]["traces"][0]["trace_id"] == "tr_abc123abc123"
+        assert node["hephaestus_live"]["traces"][0]["run_id"] == "run_public_example"
 
     def test_reachable_but_never_used_is_idle_not_active(self):
         """A studio nobody has run anything through is exactly what the map should say."""
@@ -249,10 +248,12 @@ class TestApplyToNodes:
 
 class TestTraceSanitising:
     def test_only_projection_fields_survive(self):
-        raw = [dict(_trace(), channel_id="ch_secret", signature="sig")]
+        raw = [dict(_trace(), channel_id="ch_secret", signature="sig", trace_id="tr_legacy",
+                    trace_path="/ai-market/pipelines/tr_legacy")]
         cleaned = hephaestus_status._sanitize_traces(raw)
         assert "channel_id" not in cleaned[0]
         assert "signature" not in cleaned[0]
+        assert "trace_id" not in cleaned[0] and "trace_path" not in cleaned[0]
         assert cleaned[0]["steps"][0]["capability_id"] == "web.search@v1"
 
     def test_blame_keeps_the_named_hop_and_the_cleared_ones(self):

@@ -33,14 +33,13 @@ interface StepView {
 }
 
 interface TraceView {
-  trace_id: string;
+  run_id?: string | null;
   completed_at?: number | null;
   duration_ms?: number | null;
   total_usd?: number | null;
   hops?: number;
   failed?: boolean;
   signed?: boolean;
-  trace_path?: string;
   steps?: StepView[];
   blame?: BlameView | null;
 }
@@ -230,11 +229,12 @@ export default function HephaestusRuns({ node, themeColor, onClose, mobile = fal
         )}
 
         <div className="space-y-2">
-          {traces.map((trace) => {
+          {traces.map((trace, index) => {
+            const label = trace.run_id || `#${index + 1}`;
             const color = trace.failed ? '#ff3b6b' : '#00ff88';
             return (
               <motion.div
-                key={trace.trace_id}
+                key={trace.run_id || `${trace.completed_at}-${index}`}
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 24 }}
@@ -246,7 +246,7 @@ export default function HephaestusRuns({ node, themeColor, onClose, mobile = fal
               >
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <span className="text-[11px] font-mono font-bold" style={{ color }}>
-                    {trace.trace_id}
+                    {label}
                   </span>
                   <span className="text-[9px] font-mono text-white/40">{ago(trace.completed_at)}</span>
                 </div>
@@ -259,7 +259,7 @@ export default function HephaestusRuns({ node, themeColor, onClose, mobile = fal
 
                 <div className="mt-1.5 space-y-0.5">
                   {(trace.steps ?? []).map((step, index) => (
-                    <div key={`${trace.trace_id}-${step.id ?? index}`} className="flex items-center gap-1.5">
+                    <div key={step.id ?? index} className="flex items-center gap-1.5">
                       <span
                         className="shrink-0 w-1.5 h-1.5 rounded-full"
                         style={{ backgroundColor: step.success ? '#00ff88' : '#ff3b6b' }}

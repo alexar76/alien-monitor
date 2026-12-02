@@ -122,14 +122,13 @@ def _sanitize_traces(raw: Any) -> list[dict[str, Any]]:
         steps = [s for s in (row.get("steps") or []) if isinstance(s, dict)]
         blame = row.get("blame") if isinstance(row.get("blame"), dict) else None
         out.append({
-            "trace_id": str(row.get("trace_id") or ""),
+            "run_id": row.get("run_id"),
             "completed_at": row.get("completed_at"),
             "duration_ms": row.get("duration_ms"),
             "total_usd": row.get("total_usd"),
             "hops": row.get("hops") or len(steps),
             "failed": bool(row.get("failed")),
             "signed": bool(row.get("signed")),
-            "trace_path": row.get("trace_path"),
             "steps": [
                 {
                     "id": s.get("id"),
