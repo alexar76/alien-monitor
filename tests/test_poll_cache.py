@@ -135,6 +135,7 @@ class TestEveryPollerIsCovered:
         "histor_status": ["fetch_histor_status_sync"],
         "bridges_status": ["fetch_bridges_status_sync"],
         "dioscuri_status": ["fetch_dioscuri_health_sync"],
+        "dynamis_status": ["fetch_dynamis_status_sync"],
         "gaia_status": ["fetch_gaia_status_sync"],
         "helios_status": ["fetch_helios_health_sync"],
         "logos_status": ["fetch_logos_status_sync"],
