@@ -11,6 +11,7 @@ const FIRST_PARTY_HOSTS: Record<string, string> = {
   'themis.modelmarket.dev': 'themis',
   'basanos.modelmarket.dev': 'basanos',
   'hestia.modelmarket.dev': 'hestia',
+  'dynamis.modelmarket.dev': 'dynamis',
   'histor.modelmarket.dev': 'histor',
   'skopos.modelmarket.dev': 'skopos',
   'metis.modelmarket.dev': 'metis',

@@ -337,6 +337,7 @@ class DiscoveryMixin:
         self._seed_themis_entity()
         self._seed_basanos_entity()
         self._seed_hestia_entity()
+        self._seed_dynamis_entity()
         self._seed_dolos_entity()
         self._seed_settlement_entity()
         self._seed_competing_lab_entities()

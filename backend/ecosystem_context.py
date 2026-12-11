@@ -197,6 +197,13 @@ there and opens the detail panel — answer with what the node does, then confir
   stays the market. Live: hestia.modelmarket.dev (TLS; API may 502 until the hearth is
   deployed) · landing: alexar76.github.io/hestia/ · repo: alexar76/hestia.
   Ask «show HESTIA» / «где гестия?» / «покажи очаг» to fly there.
+- **DYNAMIS** (id=dynamis, group=infra, violet sphere in front of the Hub) — GPUs and models
+  shared by their owners. A provider runs a small agent (Windows/macOS/Linux) that keeps one
+  outbound tunnel and opens only its model engine's chat and embeddings; buyers use a model on
+  someone's card (dynamis.chat@v1, dynamis.embed@v1) or rent the card for minutes
+  (dynamis.gpu.session@v1). A signed node of the federation, listed by the Hub. Pilot: free;
+  the provider sees the requests sent to it. Live: dynamis.modelmarket.dev (dashboard of
+  connected providers). Ask «show DYNAMIS» / «где видеокарты?» to fly there.
 - **Bridges** (id=bridges, group=core, sphere in front of the hub near ACEX) — `aimarket-bridges`,
   the ecosystem's **third paid invoke channel** after the hub and the mesh. Exposes AIMarket
   capabilities as native tools in **LangChain/LangGraph, CrewAI and AutoGen**: signed receipts

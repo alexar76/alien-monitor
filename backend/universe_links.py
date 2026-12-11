@@ -118,6 +118,10 @@ class TopologyLinksMixin:
             from hestia_layers import hestia_topology_links
 
             links.extend(hestia_topology_links())
+        if "dynamis" in self.entities:
+            from dynamis_layers import dynamis_topology_links
+
+            links.extend(dynamis_topology_links())
         if "settlement" in self.entities:
             from settlement_layers import settlement_topology_links
 

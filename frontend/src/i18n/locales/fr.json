@@ -689,5 +689,20 @@
       "unknown": "Mode inconnu",
       "unknownNote": "Le nœud vendeur n’a pas répondu sur /agents/healthz."
     }
+  },
+  "dynamis": {
+    "unreachable": "Le serveur DYNAMIS ne répond pas. Aucune liste de fournisseurs n’est affichée.",
+    "role": "GPU et modèles partagés par leurs propriétaires",
+    "how": "Chaque fournisseur garde un tunnel sortant ; les acheteurs utilisent un modèle sur sa carte ou louent la carte à la minute. Le fournisseur voit les requêtes qu’il reçoit.",
+    "version": "Version",
+    "fee": "Commission",
+    "payments_off": "pilote, gratuit",
+    "providers": "Fournisseurs en ligne : {{n}}",
+    "rented": "louée",
+    "unified": "unifiée",
+    "per_m": "par 1M jetons en sortie",
+    "loaded": "chargé en mémoire GPU",
+    "none": "Aucun ordinateur de fournisseur n’est connecté pour l’instant.",
+    "open_dashboard": "Ouvrir le tableau de bord DYNAMIS"
   }
 }

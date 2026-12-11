@@ -228,7 +228,7 @@ def build_live_context(state: dict | None, mode: str, selected_node_id: str | No
     nodes_in = state.get("nodes") or []
     priority_ids: tuple[str, ...] = (
         "hub", "factory", "factory_agents", "mesh", "bridges", "themis",
-        "hephaestus", "basanos", "hestia",
+        "hephaestus", "basanos", "hestia", "dynamis",
         "skopos", "metis", "dioscuri",
         "helios", "argus",
         "momus", "treasury", "histor", "logos", "gaia", "atlas", "theoros", "platon", "lumen",

@@ -59,6 +59,9 @@ NODE_POSITIONS: dict[str, dict[str, float]] = {
     # Nearest neighbour is THEMIS at ~5.03 and Factory at ~6.25 — clear of the 2.5
     # shelf floor and of the 4.5 the BASANOS-style separation tests enforce.
     "hestia": {"x": 3.2, "y": 7.2, "z": -6.2},
+    # GPUs and models shared by their owners: a signed node right in front of the Hub, whose catalogue
+    # lists it. Nearest neighbours are the Hub and THEMIS at 5.0; nothing else is closer than 5.
+    "dynamis": {"x": 0.0, "y": 3.0, "z": 4.0},
     # The Solidity touchstone sits on the contract side (+X, -Y), between ACEX and the
     # escrow/NFT trees it scans, and deliberately away from the western security sector:
     # MOMUS probes running services, BASANOS reads source at a pinned commit, and drawing

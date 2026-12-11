@@ -155,6 +155,7 @@ class EntitySeedingMixin:
         self._seed_themis_entity()
         self._seed_basanos_entity()
         self._seed_hestia_entity()
+        self._seed_dynamis_entity()
         self._seed_dolos_entity()
         self._seed_settlement_entity()
         self._seed_competing_lab_entities()
@@ -439,6 +440,28 @@ class EntitySeedingMixin:
         ent.metrics = dict(spec.get("metrics") or {})
         ent.status = spec.get("status", "offline")
         ent.color = spec.get("color", "#ff9a3c")
+        self.entities[ent.id] = ent
+
+    def _seed_dynamis_entity(self) -> None:
+        """GPUs and models shared by their owners; must exist because UNI ignores build_topology()."""
+        if "dynamis" in self.entities:
+            return
+        from dynamis_layers import dynamis_node_spec
+
+        spec = dynamis_node_spec(mode="universe")
+        ent = EcosystemEntity(
+            spec["id"],
+            spec["label"],
+            "infra",
+            spec["group"],
+            icon=spec.get("icon"),
+            description=spec.get("description"),
+        )
+        ent.position = spec["position"]
+        ent.url = spec.get("url")
+        ent.metrics = dict(spec.get("metrics") or {})
+        ent.status = spec.get("status", "offline")
+        ent.color = spec.get("color", "#7c5cff")
         self.entities[ent.id] = ent
 
     def _seed_dolos_entity(self) -> None:

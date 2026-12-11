@@ -170,6 +170,15 @@ NODE_ALIASES: dict[str, tuple[str, ...]] = {
         "registro de transparencia", "journal de transparence",
         "透明日志", "工具定义透明日志",
     ),
+    "dynamis": (
+        "dynamis", "δύναμις", "dynamis.modelmarket.dev",
+        "gpu sharing", "shared gpu", "gpu federation", "gpu market",
+        "динамис", "динамиса", "динамисе", "динамисом",
+        "видеокарты", "видеокарт", "аренда видеокарт", "аренда gpu",
+        "gpu compartidas", "tarjetas gráficas compartidas",
+        "gpu partagés", "cartes graphiques partagées",
+        "共享显卡", "显卡共享",
+    ),
     "hestia": (
         "hestia", "ἑστία", "hestia.modelmarket.dev",
         "hearth", "hosted runtime", "hosted provider",
@@ -501,6 +510,7 @@ def _curated_focus_label(node_id: str, locale: str = "en") -> str:
         "themis": "THEMIS",
         "basanos": "BASANOS",
         "hestia": "HESTIA",
+        "dynamis": "DYNAMIS",
         "histor": "HISTOR",
         "theoros": "THEOROS",
         "argus": "ARGUS",

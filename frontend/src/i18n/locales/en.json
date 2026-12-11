@@ -689,5 +689,20 @@
       "unknown": "Mode unknown",
       "unknownNote": "The seller node did not answer at /agents/healthz."
     }
+  },
+  "dynamis": {
+    "unreachable": "The DYNAMIS server is not answering. No provider list is shown.",
+    "role": "GPUs and models shared by their owners",
+    "how": "Each provider keeps one outbound tunnel; buyers use a model on its card or rent the card for minutes. The provider sees the requests sent to it.",
+    "version": "Version",
+    "fee": "Fee",
+    "payments_off": "pilot, free",
+    "providers": "Providers online: {{n}}",
+    "rented": "rented",
+    "unified": "unified",
+    "per_m": "per 1M output tokens",
+    "loaded": "loaded in GPU memory",
+    "none": "No provider computer is connected right now.",
+    "open_dashboard": "Open the DYNAMIS dashboard"
   }
 }

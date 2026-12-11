@@ -22,6 +22,7 @@ from bridges_layers import bridges_node_spec, bridges_topology_links
 from themis_layers import themis_node_spec, themis_topology_links
 from basanos_layers import basanos_node_spec, basanos_topology_links
 from hestia_layers import hestia_node_spec, hestia_topology_links
+from dynamis_layers import dynamis_node_spec, dynamis_topology_links
 from dolos_layers import dolos_node_spec, dolos_topology_links
 from settlement_layers import settlement_node_spec, settlement_topology_links
 from competing_lab_layers import (
@@ -367,6 +368,7 @@ def build_aicom_topology() -> tuple[list[dict], list[dict]]:
         themis_node_spec(),
         basanos_node_spec(),
         hestia_node_spec(),
+        dynamis_node_spec(),
         dolos_node_spec(),
         settlement_node_spec(),
         competing_hub_node_spec(),
@@ -420,6 +422,7 @@ def build_aicom_topology() -> tuple[list[dict], list[dict]]:
     links.extend(themis_topology_links())
     links.extend(basanos_topology_links())
     links.extend(hestia_topology_links())
+    links.extend(dynamis_topology_links())
     links.extend(dolos_topology_links())
     links.extend(settlement_topology_links())
     links.extend(competing_lab_topology_links())

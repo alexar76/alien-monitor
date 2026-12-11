@@ -689,5 +689,20 @@
       "unknown": "模式未知",
       "unknownNote": "卖家节点没有在 /agents/healthz 响应。"
     }
+  },
+  "dynamis": {
+    "unreachable": "DYNAMIS 服务器无响应，不显示提供方列表。",
+    "role": "由所有者共享的显卡与模型",
+    "how": "每个提供方保持一条出站隧道；买家使用其显卡上的模型，或按分钟租用显卡。提供方能看到发给它的请求。",
+    "version": "版本",
+    "fee": "佣金",
+    "payments_off": "试点，免费",
+    "providers": "在线提供方：{{n}}",
+    "rented": "已租用",
+    "unified": "统一内存",
+    "per_m": "每百万输出 token",
+    "loaded": "已加载到显存",
+    "none": "目前没有提供方的电脑连接。",
+    "open_dashboard": "打开 DYNAMIS 仪表板"
   }
 }

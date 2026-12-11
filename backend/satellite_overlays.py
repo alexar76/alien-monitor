@@ -88,6 +88,7 @@ def _apply_all(nodes: list[dict], *, tick: int, escrow: str, rpc: str,
     from basanos_status import apply_basanos_graph
     from dolos_status import apply_dolos_graph
     from hestia_status import apply_hestia_graph
+    from dynamis_status import apply_dynamis_graph
     from bridges_status import apply_bridges_graph
     from dioscuri_status import apply_dioscuri_graph
     from factory_agents import apply_factory_agents_graph
@@ -124,6 +125,7 @@ def _apply_all(nodes: list[dict], *, tick: int, escrow: str, rpc: str,
             nodes, mode="universe", tick=tick, hub_payload=hub_payload)),
         ("basanos", lambda: apply_basanos_graph(nodes, mode="universe")),
         ("hestia", lambda: apply_hestia_graph(nodes, mode="universe")),
+        ("dynamis", lambda: apply_dynamis_graph(nodes, mode="universe")),
         ("dolos", lambda: apply_dolos_graph(nodes, mode="universe")),
         # The universe has its own escrow on its own chain; pairing this world's address
         # with chain_net's RPC reads a contract that is not there and reports 0.

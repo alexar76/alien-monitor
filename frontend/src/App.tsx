@@ -333,6 +333,33 @@ export interface EcoNode {
     changes?: { last24h?: number | null; last7d?: number | null; last30d?: number | null };
     not?: string[];
   };
+  dynamis_live?: {
+    version?: string | null;
+    /** DYNAMIS fee as a share of the buyer price, in basis points. */
+    fee_bps?: number | null;
+    payments?: string | null;
+    dashboard_url?: string;
+    market_url?: string;
+    not?: string[];
+    providers?: {
+      id: string;
+      name?: string;
+      status?: string;
+      site?: string;
+      os?: string;
+      engine?: string;
+      gpu?: string;
+      vram_gb?: number | null;
+      bandwidth_gbs?: number | null;
+      unified?: boolean;
+      tok_s?: number | null;
+      price_per_m?: number | null;
+      reserved?: boolean;
+      pilot?: boolean;
+      url?: string;
+      models?: { id: string; kind?: string; loaded?: boolean }[];
+    }[];
+  };
   hestia_live?: {
     console_url?: string;
     /** The operator's agent catalogue on the hearth: purpose, reach, limits, source and its SHA-256. */

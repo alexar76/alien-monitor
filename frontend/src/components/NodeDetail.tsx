@@ -25,6 +25,7 @@ import SignalHuntCard from './cards/SignalHuntCard';
 import ThemisCard from './cards/ThemisCard';
 import BasanosCard from './cards/BasanosCard';
 import HestiaCard from './cards/HestiaCard';
+import DynamisCard from './cards/DynamisCard';
 import HistorCard from './cards/HistorCard';
 import DolosCard from './cards/DolosCard';
 import EsimOperatorCard, { ESIM_CARD_METRICS } from './cards/EsimOperatorCard';
@@ -753,6 +754,9 @@ export default function NodeDetail({ node, onClose, themeColor, mobile = false, 
       )}
       {node.id === 'hestia' && (
         <HestiaCard node={node} themeColor={themeColor} mobile={mobile} t={t} />
+      )}
+      {node.id === 'dynamis' && (
+        <DynamisCard node={node} themeColor={themeColor} mobile={mobile} t={t} />
       )}
       {node.id === 'histor' && (
         <HistorCard node={node} themeColor={themeColor} mobile={mobile} t={t} />

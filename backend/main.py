@@ -604,6 +604,9 @@ def _apply_satellite_overlays(nodes: list[dict]) -> None:
     from hestia_status import apply_hestia_graph
 
     apply_hestia_graph(nodes, mode="real")
+    from dynamis_status import apply_dynamis_graph
+
+    apply_dynamis_graph(nodes, mode="real")
     from dolos_status import apply_dolos_graph
 
     apply_dolos_graph(nodes, mode="real")
