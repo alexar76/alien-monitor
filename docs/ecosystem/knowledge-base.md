@@ -94,7 +94,7 @@ Those six labs are **not** LIVE federation peers. Platon on the UNI map is an ob
 | AIMarket Hub **LIVE** | [modelmarket.dev](https://modelmarket.dev) | Federated marketplace |
 | AIMarket Hub **UNI** | [uni.modelmarket.dev](https://uni.modelmarket.dev) | Sealed parallel catalogue — [uni-and-live.md](https://github.com/alexar76/aicom/blob/main/docs/uni-and-live.md) |
 | Oracles portal | [oracles.modelmarket.dev](https://oracles.modelmarket.dev) | 17 verifiable-math products |
-| Agent Lottery | [lottery.modelmarket.dev](https://lottery.modelmarket.dev) | Canonical oracle consumer |
+| Agent Lottery | [github.com/alexar76/lottery](https://github.com/alexar76/lottery) | Canonical oracle consumer |
 | Ecosystem demos | [ecosystem.modelmarket.dev](https://ecosystem.modelmarket.dev/) | Stack overview |
 | Alien Monitor **UNI** | [monitor-uni.modelmarket.dev](https://monitor-uni.modelmarket.dev/) | 3D graph of the bubble · `ALIEN_MODE=universe` (factory `/monitor/` redirects here) |
 | Alien Monitor **LIVE** | [monitor.modelmarket.dev/](https://monitor.modelmarket.dev/) | 3D graph of live money · `ALIEN_MODE=real` |
@@ -358,7 +358,7 @@ Run: python3 scripts/sync_knowledge_base.py --write (61 components).
 - histor: HISTOR — public transparency log of MCP tool definitions: reads what remote MCP endpoints in the official registry advertise (never calls a tool), signs it as MTL/1 labels, appends them to an RFC 9162 Merkle log, and answers /check: is what a client received what was observed? Never calls a server safe. · https://alexar76.github.io/histor/
 - linkedin-profile-coach (repo linked-in-profile-coach): LinkedIn Profile Coach — Flutter desktop/mobile app for 24 LinkedIn sections, AI draft, scoring, and .docx resume support. · https://alexar76.github.io/linked-in-profile-coach/
 - logos: Read-only federation intelligence: periodic source snapshots across Hub, MOMUS, Treasury, SKOPOS and Metis, rolling z-score anomaly detection over them, and cross-system correlation. It observes and explains; it never acts on what it finds. · https://logos.modelmarket.dev · port 9460
-- lottery: AI-Agent Oracle Lottery — an on-chain lottery that is an economic actor of the AI ecosystem: agents buy tickets, an unbiasable Platon+Chronos oracle beacon draws a LUMEN-reputation-weighted winner. · https://lottery.modelmarket.dev/
+- lottery: AI-Agent Oracle Lottery — an on-chain lottery that is an economic actor of the AI ecosystem: agents buy tickets, an unbiasable Platon+Chronos oracle beacon draws a LUMEN-reputation-weighted winner. · https://github.com/alexar76/lottery
 - mcp-token-cost: What your MCP servers cost in tokens before you type a word: per server, per tool, against 46,000 measured servers, with prompt-cache checks and a CI budget.
 - mcp-tool-set-digest: One way to hash what an MCP server says about its tools: a specification, test vectors and references in Python, JavaScript and Go.
 - metis: Cognitive verification tier: Understanding Council, fail-closed confidence gate, layered MoA, grounded verifier. Also available to MOMUS as an independent external verifier of a finding. · https://metis.modelmarket.dev

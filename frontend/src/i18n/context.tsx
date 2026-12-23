@@ -44,8 +44,6 @@ function detectLocale(): Locale {
   if (typeof window === 'undefined') return 'en';
   const stored = localStorage.getItem(STORAGE_KEY);
   if (stored && LOCALES.includes(stored as Locale)) return stored as Locale;
-  const lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
-  if (LOCALES.includes(lang as Locale)) return lang as Locale;
   return 'en';
 }
 
