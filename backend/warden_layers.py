@@ -33,7 +33,7 @@ def warden_node_spec(*, mode: str = "real") -> dict[str, Any]:
             "MCP host loads it, so it has no port, no /health and no daemon — which is why this node "
             "is a LAYER, not a host. Every third-party MCP server is vetted before a single tool "
             "definition reaches the model: static scan of every advertised tool field — name, "
-            "description, schemas, title, annotations (ruleset v12) → signed threat feed → origin (operator-declared vs remote "
+            "description, schemas, title, annotations (ruleset v26) → signed threat feed → origin (operator-declared vs remote "
             "catalog) → tool-def and launch-identity pinning. The verdict is allow/block plus a 0..1 "
             "composite score, a per-tool partition so one poisoned tool can be quarantined without "
             "severing the connection, and the exact rule table that produced it. It decides from LOCAL "

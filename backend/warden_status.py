@@ -54,7 +54,7 @@ BUILTIN_FLOOR = 11
 #: hours the first time (the package shipped v4 while this still said v3), so
 #: tests/test_warden_ruleset_mirror.py reads the package source in the monorepo and fails when the
 #: two disagree. Bump both together.
-RULESET_VERSION = "12"
+RULESET_VERSION = "26"
 
 
 def warden_feed_base() -> str:

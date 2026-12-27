@@ -150,7 +150,7 @@ there and opens the detail panel — answer with what the node does, then confir
   refusals, feed freshness against WARDEN's 24 h window, the pinned Ed25519 key), and ARGUS is the
   reference host, so blocks surface as ARGUS telemetry. `builtin_floor: 11` is what a WARDEN install
   enforces with no feed at all. Gate chain on every connection: static scan of tool
-  fields (name, description, schemas, title, annotations; ruleset v12) -> signed threat feed -> origin (operator-declared
+  fields (name, description, schemas, title, annotations; ruleset v26) -> signed threat feed -> origin (operator-declared
   vs remote catalog) -> tool-def and launch-identity pinning. It decides from LOCAL facts only: no
   oracle, no socket while vetting, and its 0..1 score is its own composite, NOT a LUMEN reputation
   score (that gate was removed). Usable in front of ANY MCP host without adopting ARGUS. THEMIS is

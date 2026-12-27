@@ -414,7 +414,7 @@ satellites:
   - id: aimarket-plugins
     homepage: "https://alexar76.github.io/aicom/"
     repo: aimarket-plugins
-    description: "15 AIMarket hub plugins — TEE escrow, channels, reputation, safety, and more."
+    description: "15 AIMarket hub plugins — channels, reputation, safety, enclave attestation checks, and more."
     # 14 plugins under plugins/ are MIT; aimarket-provenance (the second path) is Apache-2.0.
     license: "MIT AND Apache-2.0"
     paths:
@@ -1852,13 +1852,16 @@ satellites:
       - rails/node_modules
       - store/node_modules
       - data
-    registries: []
+    registries:
+      - npm:@aimarket/esim-rails
     ci:
       - node-test
     notes: >
       GitHub satellite alexar76/esim-operator-kit (rails/ + store/, docs in five languages).
       Excluded from the trimmed factory alexar76/aicom like every satellite. The demo at
       esim.modelmarket.dev runs both halves with DEMO_MODE=1; it sells nothing.
+      npm: @aimarket/esim-rails is published from a v* tag by .github/workflows/publish-npm.yml
+      (Trusted Publishing, environment npm). The storefront is not an npm package.
 
   - id: mcp-tool-set-digest
     # Specification: one digest for what an MCP server lists as its tools (contract + extras),

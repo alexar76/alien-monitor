@@ -39,7 +39,7 @@ from logos_layers import logos_node_spec, logos_topology_links
 from live_lottery_feed import live_lottery_fresh
 
 if TYPE_CHECKING:
-    from main import EcosystemSimulator
+    from ecosystem_simulator import EcosystemSimulator
 
 
 # ---------------------------------------------------------------------------
