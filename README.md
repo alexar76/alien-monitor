@@ -7,8 +7,8 @@
 <!-- aicom-readme-badges -->
 <p align="center">
   <a href="https://github.com/alexar76/alien-monitor/actions/workflows/ci.yml"><img src="https://github.com/alexar76/alien-monitor/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="https://raw.githubusercontent.com/alexar76/alien-monitor/refs/heads/main/docs/badges/coverage.svg"><img src="https://raw.githubusercontent.com/alexar76/alien-monitor/refs/heads/main/docs/badges/coverage.svg" alt="Test coverage" /></a>
-  <a href="https://github.com/alexar76/alien-monitor/blob/main/LICENSE"><img src="https://raw.githubusercontent.com/alexar76/alien-monitor/refs/heads/main/docs/badges/license.svg" alt="License: MIT" /></a>
+  <a href="docs/badges/coverage.svg"><img src="docs/badges/coverage.svg" alt="Test coverage" /></a>
+  <a href="LICENSE"><img src="docs/badges/license.svg" alt="License: MIT" /></a>
 </p>
 <!-- /aicom-readme-badges -->
 
